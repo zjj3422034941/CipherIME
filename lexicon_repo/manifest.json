@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "release_version": "2026.12.29.1",
-  "published_at": "2026-12-29 11:11:52",
-  "published_ts": 1798513912,
+  "published_at": "2026-12-29 03:23:10",
+  "published_ts": 1798514590,
   "min_client_version": "1.0.0",
-  "changelog": "v2026.12.29.1 (2026-12-29 11:11:52): 共发布 11 个模块化词库（本地离线确定性构建）",
+  "changelog": "v2026.12.29.1 (2026-12-29 03:23:10): 共发布 11 个模块化词库，含在线抓取源 {'THUOCL_finance': 1500, 'THUOCL_medical': 1500, 'THUOCL_law': 1500, 'THUOCL_life': 1500, 'Wikimedia_hot_trends': 84}",
   "packs": [
     {
       "id": "ai_llm",
@@ -33,7 +33,7 @@
       "bigram_count": 253,
       "full_url": "packs/biology_v2026.12.29.1.cimedb",
       "full_size": 15503,
-      "full_sha256": "8ffcf40d81575685350d8f2587aa22043346995030a76c45b2c98c0f1c9b6246",
+      "full_sha256": "3c12c1eff702fbd83fe3b470f8316f216f6738440bf99a0293118bc0ec6f8247",
       "deltas": []
     },
     {
@@ -63,7 +63,7 @@
       "bigram_count": 16023,
       "full_url": "packs/daily_v2026.12.29.1.cimedb",
       "full_size": 2458066,
-      "full_sha256": "b6e9d1fc0beaa1b0b60fa13aacf709b32d0bae6e1ca9f7f5aa50f60d9c26427c",
+      "full_sha256": "aaeffd5cd61f900d84d74c9a4ac9abf97624338d03eceb43bf889da409f1017c",
       "deltas": []
     },
     {
@@ -89,11 +89,11 @@
       "tier": "domain",
       "license": "MIT",
       "version": "2026.12.29.1",
-      "entry_count": 141,
+      "entry_count": 1591,
       "bigram_count": 84,
       "full_url": "packs/finance_v2026.12.29.1.cimedb",
-      "full_size": 5115,
-      "full_sha256": "6e95dd3ec13d040707d04b11d10ec7ed51a7385f0ddc58c265bf4f6e55b828c8",
+      "full_size": 37600,
+      "full_sha256": "04855a49495da9427f72c899227045bed03737a449569e18fac09fbf24fbce69",
       "deltas": []
     },
     {
@@ -119,11 +119,11 @@
       "tier": "hot",
       "license": "CC-BY-SA-4.0 / MIT",
       "version": "2026.12.29.1",
-      "entry_count": 30,
+      "entry_count": 114,
       "bigram_count": 4,
       "full_url": "packs/hot_trends_v2026.12.29.1.cimedb",
-      "full_size": 1149,
-      "full_sha256": "8ad72a36fd8f5badb37d7919e317851d47d8e4d91d41c12c80ebdfc7e5c86ae2",
+      "full_size": 3973,
+      "full_sha256": "64dfecebbb0ffef2342768f06e952743ad655871ade65ce2d8f4a632e00cac04",
       "deltas": []
     },
     {
@@ -134,11 +134,11 @@
       "tier": "domain",
       "license": "MIT (THUOCL)",
       "version": "2026.12.29.1",
-      "entry_count": 18,
+      "entry_count": 1516,
       "bigram_count": 4,
       "full_url": "packs/law_v2026.12.29.1.cimedb",
-      "full_size": 784,
-      "full_sha256": "4cb38d337b39576bf0bf1d56aa282498e4e34d6c94edad910b014b5534e72dfc",
+      "full_size": 58365,
+      "full_sha256": "25b9bc03747db0c597a3632db844d3cc5912e1ce5f35d3443afd3deaed219f8d",
       "deltas": []
     },
     {
@@ -149,11 +149,11 @@
       "tier": "domain",
       "license": "MIT",
       "version": "2026.12.29.1",
-      "entry_count": 301,
+      "entry_count": 1760,
       "bigram_count": 218,
       "full_url": "packs/life_v2026.12.29.1.cimedb",
-      "full_size": 10836,
-      "full_sha256": "570ebdc012fc2c78c28eb944ccc51f1ce6cc8a9088fa2d29eaf6ea236df50fbe",
+      "full_size": 47575,
+      "full_sha256": "dce155343b874b4a18bf75f86c52cb7dc764b95024c84c4a468a597b08a340f9",
       "deltas": []
     },
     {
@@ -164,11 +164,11 @@
       "tier": "domain",
       "license": "MIT (THUOCL)",
       "version": "2026.12.29.1",
-      "entry_count": 20,
+      "entry_count": 1512,
       "bigram_count": 4,
       "full_url": "packs/medical_v2026.12.29.1.cimedb",
-      "full_size": 890,
-      "full_sha256": "da3b169d34e26e65f28353fd1b6e9eeeeecbd61e48920124382c6b18692b7f94",
+      "full_size": 38034,
+      "full_sha256": "5f65407cbbd9dd0238290bfd870d915430d0a784587af656db846287f121eac5",
       "deltas": []
     }
   ]
