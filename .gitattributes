@@ -1,0 +1,4 @@
+# Keep signed lexicon manifests and binary packs byte-exact across Windows/Linux!
+lexicon_repo/** -text
+*.cimedb binary
+*.cimedelta binary

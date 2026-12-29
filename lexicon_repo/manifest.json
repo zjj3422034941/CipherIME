@@ -1,10 +1,11 @@
-{
+{"signature":"39507d2668f34a7e87e4bbf48216e03ac962ecb59489cbfc56ab65ce312c2689",
+"payload":{
   "schema_version": 1,
   "release_version": "2026.12.29.1",
-  "published_at": "2026-12-29 11:11:52",
-  "published_ts": 1798513912,
+  "published_at": "2026-12-29 11:28:50",
+  "published_ts": 1798514930,
   "min_client_version": "1.0.0",
-  "changelog": "v2026.12.29.1 (2026-12-29 11:11:52): 共发布 11 个模块化词库（本地离线确定性构建）",
+  "changelog": "v2026.12.29.1 (2026-12-29 11:28:50): 共发布 11 个模块化词库（本地离线确定性构建）",
   "packs": [
     {
       "id": "ai_llm",
@@ -172,4 +173,4 @@
       "deltas": []
     }
   ]
-}
+}}

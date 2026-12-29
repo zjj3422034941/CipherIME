@@ -575,23 +575,54 @@ bool LexiconUpdater::check_for_updates(std::string* out_err) {
         return false;
     }
 
-    // Fetch & verify HMAC-SHA256 signature (manifest.sig)
-    std::string sig_url = resolve_url("manifest.sig");
-    std::string sig_body;
-    if (!http_get_string(sig_url, sig_body) || trim_ws(sig_body).empty()) {
-        if (out_err) *out_err = "缺少词库清单数字签名，已拒绝更新";
-        set_status_text(UpdaterStage::Failed, "安全校验失败：缺少数字签名");
-        return false;
-    }
-    std::string expected_sig = hmac_sha256_hex(body, key);
-    if (!constant_time_eq(trim_ws(sig_body), expected_sig)) {
-        if (out_err) *out_err = "词库清单数字签名校验失败（疑似被篡改），已拒绝";
-        set_status_text(UpdaterStage::Failed, "安全校验失败：签名不匹配，已拒绝");
-        return false;
+    // Verify HMAC-SHA256 signature:
+    // Preferred: atomic self-contained signed envelope inside manifest.json (zero CDN cache skew!)
+    // Fallback: legacy separate manifest.sig file
+    std::string payload_to_parse;
+    const std::string env_prefix = "{\"signature\":\"";
+    const std::string pay_marker = "\",\n\"payload\":";
+    if (body.rfind(env_prefix, 0) == 0) {
+        auto mpos = body.find(pay_marker, env_prefix.size());
+        if (mpos == std::string::npos) {
+            if (out_err) *out_err = "签名信封格式损坏，已拒绝";
+            set_status_text(UpdaterStage::Failed, "安全校验失败：信封格式异常");
+            return false;
+        }
+        std::string embedded_sig = body.substr(env_prefix.size(), mpos - env_prefix.size());
+        std::string rest = body.substr(mpos + pay_marker.size());
+        while (!rest.empty() && (rest.back() == '\r' || rest.back() == '\n' || rest.back() == ' ')) rest.pop_back();
+        if (rest.empty() || rest.back() != '}') {
+            if (out_err) *out_err = "签名信封尾部损坏，已拒绝";
+            set_status_text(UpdaterStage::Failed, "安全校验失败：信封尾部异常");
+            return false;
+        }
+        rest.pop_back(); // strip envelope closing '}'
+        std::string expected_sig = hmac_sha256_hex(rest, key);
+        if (!constant_time_eq(embedded_sig, expected_sig)) {
+            if (out_err) *out_err = "词库清单数字签名校验失败（疑似被篡改），已拒绝";
+            set_status_text(UpdaterStage::Failed, "安全校验失败：签名不匹配，已拒绝");
+            return false;
+        }
+        payload_to_parse = std::move(rest);
+    } else {
+        std::string sig_url = resolve_url("manifest.sig");
+        std::string sig_body;
+        if (!http_get_string(sig_url, sig_body) || trim_ws(sig_body).empty()) {
+            if (out_err) *out_err = "缺少词库清单数字签名，已拒绝更新";
+            set_status_text(UpdaterStage::Failed, "安全校验失败：缺少数字签名");
+            return false;
+        }
+        std::string expected_sig = hmac_sha256_hex(body, key);
+        if (!constant_time_eq(trim_ws(sig_body), expected_sig)) {
+            if (out_err) *out_err = "词库清单数字签名校验失败（疑似被篡改），已拒绝";
+            set_status_text(UpdaterStage::Failed, "安全校验失败：签名不匹配，已拒绝");
+            return false;
+        }
+        payload_to_parse = body;
     }
 
     RemoteManifest parsed;
-    if (!parse_manifest_json(body, parsed)) {
+    if (!parse_manifest_json(payload_to_parse, parsed)) {
         if (out_err) *out_err = "词库清单格式解析失败";
         set_status_text(UpdaterStage::Failed, "清单格式异常");
         return false;

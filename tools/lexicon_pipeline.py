@@ -532,7 +532,8 @@ def build_repository(repo_dir: Path, local_packs_dir: Path, version: str,
     prev_manifest_path = repo_dir / "manifest.json"
     if prev_manifest_path.exists():
         try:
-            prev_manifest = json.loads(prev_manifest_path.read_text(encoding="utf-8"))
+            loaded_m = json.loads(prev_manifest_path.read_text(encoding="utf-8"))
+            prev_manifest = loaded_m.get("payload", loaded_m) if isinstance(loaded_m, dict) else {}
         except Exception:
             prev_manifest = {}
     prev_packs = {p["id"]: p for p in prev_manifest.get("packs", [])}
@@ -667,9 +668,11 @@ def build_repository(repo_dir: Path, local_packs_dir: Path, version: str,
         "packs": manifest_packs,
     }
 
-    manifest_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
-    (repo_dir / "manifest.json").write_bytes(manifest_bytes)
-    sig_hex = sign_bytes(manifest_bytes, signing_key)
+    payload_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+    sig_hex = sign_bytes(payload_bytes, signing_key)
+    # Atomic self-contained signed envelope: eliminates CDN cache skew between manifest.json and manifest.sig!
+    envelope_bytes = (f'{{"signature":"{sig_hex}",\n"payload":').encode("utf-8") + payload_bytes + b"}\n"
+    (repo_dir / "manifest.json").write_bytes(envelope_bytes)
     (repo_dir / "manifest.sig").write_text(sig_hex + "\n", encoding="utf-8")
 
     print(f"Built lexicon repository v{version} in {repo_dir}:")
