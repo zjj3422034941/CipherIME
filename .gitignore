@@ -1,0 +1,19 @@
+# Build artifacts & compiled binaries
+build/
+*.o
+*.obj
+*.exe
+*.pdb
+
+# CRITICAL: Never commit user's private encrypted habits or local runtime state!
+data/user_habits.cime
+data/enabled_packs.txt
+data/update_state.txt
+data/update_history.txt
+data/packs/.staging/
+data/packs/.backup/
+*.cimebak
+
+# Python cache
+__pycache__/
+*.pyc

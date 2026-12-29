@@ -1,0 +1,59 @@
+name: Build & Publish CipherIME Lexicon Packs
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'tools/build_lexicon.py'
+      - 'tools/lexicon_pipeline.py'
+      - '.github/workflows/build-lexicon.yml'
+  schedule:
+    - cron: '0 3 * * *' # Daily 03:00 UTC automatic lexicon & hot-trend rebuild
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build dependencies
+        run: pip install jieba pypinyin
+
+      - name: Build base packs
+        run: python tools/build_lexicon.py
+
+      - name: Build cleaned, signed lexicon repository (full + delta)
+        env:
+          CIPHERIME_SIGNING_KEY: ${{ secrets.CIPHERIME_SIGNING_KEY }}
+        run: |
+          VER=$(date -u +"%Y.%m.%d.1")
+          python tools/lexicon_pipeline.py --version "$VER" --online --repo-dir lexicon_repo
+
+      - name: Commit updated lexicon_repo for jsDelivr HTTPS CDN & Raw delivery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lexicon_repo/
+          git diff --cached --quiet || git commit -m "chore(lexicon): publish lexicon_repo $(date -u +'%Y-%m-%d')"
+          git push
+
+      - name: Publish GitHub Release archive
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: lexicon-latest
+          name: CipherIME Lexicon Latest
+          files: |
+            lexicon_repo/manifest.json
+            lexicon_repo/manifest.sig
+            lexicon_repo/packs/*.cimedb
+            lexicon_repo/deltas/*.cimedelta
