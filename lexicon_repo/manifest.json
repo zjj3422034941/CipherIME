@@ -1,11 +1,11 @@
-{"signature":"dd807e9b5c6f9e8e6a9bdc29f42aa36534ad9e3730dd7a8d3c5c162bcdfc45ef",
+{"signature":"45b170b696acb12f35373741c0ef8f3c3268c70ee346ea10b05467c1b034dee6",
 "payload":{
   "schema_version": 1,
   "release_version": "2026.12.29.1",
-  "published_at": "2026-12-29 11:28:50",
-  "published_ts": 1798514930,
+  "published_at": "2026-12-29 03:42:18",
+  "published_ts": 1798515738,
   "min_client_version": "1.0.0",
-  "changelog": "v2026.12.29.1 (2026-12-29 11:28:50): 共发布 11 个模块化词库（本地离线确定性构建）",
+  "changelog": "v2026.12.29.1 (2026-12-29 03:42:18): 共发布 11 个模块化词库，含在线抓取源 {'THUOCL_finance': 1500, 'THUOCL_medical': 1500, 'THUOCL_law': 1500, 'THUOCL_life': 1500, 'Wikimedia_hot_trends': 84}",
   "packs": [
     {
       "id": "ai_llm",
@@ -34,7 +34,7 @@
       "bigram_count": 253,
       "full_url": "packs/biology_v2026.12.29.1.cimedb",
       "full_size": 15503,
-      "full_sha256": "3c12c1eff702fbd83fe3b470f8316f216f6738440bf99a0293118bc0ec6f8247",
+      "full_sha256": "311afd2166638c94bbdf1910712dffc6aaf2a929188544122afa5bf8fd74bf90",
       "deltas": []
     },
     {
