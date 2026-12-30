@@ -1,11 +1,11 @@
-{"signature":"45b170b696acb12f35373741c0ef8f3c3268c70ee346ea10b05467c1b034dee6",
+{"signature":"f93634bc66ff48fd42e7af4e7fd2cb679c2e4057a272809887a36f6b2f43e84d",
 "payload":{
   "schema_version": 1,
-  "release_version": "2026.12.29.1",
-  "published_at": "2026-12-29 03:42:18",
-  "published_ts": 1798515738,
+  "release_version": "2026.12.30.1",
+  "published_at": "2026-12-30 10:20:21",
+  "published_ts": 1798626021,
   "min_client_version": "1.0.0",
-  "changelog": "v2026.12.29.1 (2026-12-29 03:42:18): 共发布 11 个模块化词库，含在线抓取源 {'THUOCL_finance': 1500, 'THUOCL_medical': 1500, 'THUOCL_law': 1500, 'THUOCL_life': 1500, 'Wikimedia_hot_trends': 84}",
+  "changelog": "v2026.12.30.1 (2026-12-30 10:20:21): 共发布 11 个模块化词库，含在线抓取源 {'THUOCL_finance': 1500, 'THUOCL_medical': 1500, 'THUOCL_law': 1500, 'THUOCL_life': 1500, 'Wikimedia_hot_trends': 83}",
   "packs": [
     {
       "id": "ai_llm",
@@ -14,13 +14,23 @@
       "category": "人工智能",
       "tier": "domain",
       "license": "MIT",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 40,
       "bigram_count": 9,
-      "full_url": "packs/ai_llm_v2026.12.29.1.cimedb",
+      "full_url": "packs/ai_llm_v2026.12.30.1.cimedb",
       "full_size": 1573,
       "full_sha256": "7cff190d6dfc53339d9c83aca1c27147942770b7f20ddbe9777a131498fd73e2",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/ai_llm_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "biology",
@@ -29,13 +39,23 @@
       "category": "科学技术",
       "tier": "domain",
       "license": "MIT",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 394,
       "bigram_count": 253,
-      "full_url": "packs/biology_v2026.12.29.1.cimedb",
+      "full_url": "packs/biology_v2026.12.30.1.cimedb",
       "full_size": 15503,
-      "full_sha256": "311afd2166638c94bbdf1910712dffc6aaf2a929188544122afa5bf8fd74bf90",
-      "deltas": []
+      "full_sha256": "0c5594d73549e41806d199d0059a8242906ea11a2e2398305462b3925ff07eb2",
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/biology_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 56,
+          "sha256": "b0c4de095296b4249e41f584a97c19f3355f1f02aacf17a81be5e8e0815cf135",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "cs",
@@ -44,13 +64,23 @@
       "category": "计算机专业",
       "tier": "domain",
       "license": "MIT",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 382,
       "bigram_count": 304,
-      "full_url": "packs/cs_v2026.12.29.1.cimedb",
+      "full_url": "packs/cs_v2026.12.30.1.cimedb",
       "full_size": 16012,
       "full_sha256": "3ceb594f7c319b427243f7add3518ae90b18dce638f541a2d20776a6e9fd9018",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/cs_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "daily",
@@ -59,13 +89,23 @@
       "category": "基础词库",
       "tier": "core",
       "license": "MIT (jieba + THUOCL)",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 100949,
       "bigram_count": 16023,
-      "full_url": "packs/daily_v2026.12.29.1.cimedb",
+      "full_url": "packs/daily_v2026.12.30.1.cimedb",
       "full_size": 2458066,
       "full_sha256": "aaeffd5cd61f900d84d74c9a4ac9abf97624338d03eceb43bf889da409f1017c",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/daily_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "ecommerce",
@@ -74,13 +114,23 @@
       "category": "电商运营",
       "tier": "domain",
       "license": "MIT",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 18,
       "bigram_count": 4,
-      "full_url": "packs/ecommerce_v2026.12.29.1.cimedb",
+      "full_url": "packs/ecommerce_v2026.12.30.1.cimedb",
       "full_size": 755,
       "full_sha256": "1571edf24a19282ead187cf4cfea36b87611e62ff53ecd5de7a21012894f0e1a",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/ecommerce_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "finance",
@@ -89,13 +139,23 @@
       "category": "金融证券",
       "tier": "domain",
       "license": "MIT",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 1591,
       "bigram_count": 84,
-      "full_url": "packs/finance_v2026.12.29.1.cimedb",
+      "full_url": "packs/finance_v2026.12.30.1.cimedb",
       "full_size": 37600,
       "full_sha256": "04855a49495da9427f72c899227045bed03737a449569e18fac09fbf24fbce69",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/finance_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "gaming",
@@ -104,13 +164,23 @@
       "category": "游戏动漫",
       "tier": "domain",
       "license": "MIT",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 18,
       "bigram_count": 3,
-      "full_url": "packs/gaming_v2026.12.29.1.cimedb",
+      "full_url": "packs/gaming_v2026.12.30.1.cimedb",
       "full_size": 760,
       "full_sha256": "c1ae4635f32b715d74e46a9b48c98e561f9d2fb854579dc596e84570f8bce784",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/gaming_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "hot_trends",
@@ -119,13 +189,23 @@
       "category": "网络热词",
       "tier": "hot",
       "license": "CC-BY-SA-4.0 / MIT",
-      "version": "2026.12.29.1",
-      "entry_count": 114,
+      "version": "2026.12.30.1",
+      "entry_count": 113,
       "bigram_count": 4,
-      "full_url": "packs/hot_trends_v2026.12.29.1.cimedb",
-      "full_size": 3973,
-      "full_sha256": "64dfecebbb0ffef2342768f06e952743ad655871ade65ce2d8f4a632e00cac04",
-      "deltas": []
+      "full_url": "packs/hot_trends_v2026.12.30.1.cimedb",
+      "full_size": 4028,
+      "full_sha256": "3bd0bcfde11595d1ed7724d707d97702917a205644c7b90159bfeb5939fce020",
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/hot_trends_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 2322,
+          "sha256": "84a14812d5a0c3af499a769e1a6db7cacab9458452200d7d0d1635c463652650",
+          "added": 31,
+          "updated": 1,
+          "removed": 32
+        }
+      ]
     },
     {
       "id": "law",
@@ -134,13 +214,23 @@
       "category": "法律法规",
       "tier": "domain",
       "license": "MIT (THUOCL)",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 1516,
       "bigram_count": 4,
-      "full_url": "packs/law_v2026.12.29.1.cimedb",
+      "full_url": "packs/law_v2026.12.30.1.cimedb",
       "full_size": 58365,
       "full_sha256": "25b9bc03747db0c597a3632db844d3cc5912e1ce5f35d3443afd3deaed219f8d",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/law_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "life",
@@ -149,13 +239,23 @@
       "category": "生活美食",
       "tier": "domain",
       "license": "MIT",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 1760,
       "bigram_count": 218,
-      "full_url": "packs/life_v2026.12.29.1.cimedb",
+      "full_url": "packs/life_v2026.12.30.1.cimedb",
       "full_size": 47575,
       "full_sha256": "dce155343b874b4a18bf75f86c52cb7dc764b95024c84c4a468a597b08a340f9",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/life_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     },
     {
       "id": "medical",
@@ -164,13 +264,23 @@
       "category": "医疗健康",
       "tier": "domain",
       "license": "MIT (THUOCL)",
-      "version": "2026.12.29.1",
+      "version": "2026.12.30.1",
       "entry_count": 1512,
       "bigram_count": 4,
-      "full_url": "packs/medical_v2026.12.29.1.cimedb",
+      "full_url": "packs/medical_v2026.12.30.1.cimedb",
       "full_size": 38034,
       "full_sha256": "5f65407cbbd9dd0238290bfd870d915430d0a784587af656db846287f121eac5",
-      "deltas": []
+      "deltas": [
+        {
+          "from_version": "2026.12.29.1",
+          "url": "deltas/medical_v2026.12.29.1_to_v2026.12.30.1.cimedelta",
+          "size": 20,
+          "sha256": "23dd2c78c66e795d2dac513c159b7afed5652c0188dca4e1022ab4520d35fd48",
+          "added": 0,
+          "updated": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }}
